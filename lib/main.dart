@@ -1,271 +1,263 @@
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(const AlignmentExampleApp());
+  runApp(const MaterialApp(
+    debugShowCheckedModeBanner: false,
+    home: AlignmentDemoApp(),
+  ));
 }
 
-class AlignmentExampleApp extends StatefulWidget {
-  const AlignmentExampleApp({super.key});
+class AlignmentDemoApp extends StatefulWidget {
+  const AlignmentDemoApp({super.key});
 
   @override
-  State<AlignmentExampleApp> createState() => _AlignmentExampleAppState();
+  State<AlignmentDemoApp> createState() => _AlignmentDemoAppState();
 }
 
-class _AlignmentExampleAppState extends State<AlignmentExampleApp> {
+class _AlignmentDemoAppState extends State<AlignmentDemoApp> {
   int currentIndex = 0;
 
-  final List<Map<String, dynamic>> examples = [
+  static final List<Widget> boxes = [
+    Container(width: 90, height: 90, color: Colors.green.shade800),
+    Container(width: 80, height: 80, color: Colors.green.shade600),
+    Container(width: 70, height: 70, color: Colors.green.shade400),
+  ];
+
+  late final List<Map<String, dynamic>> examples = [
     {
-      'title': 'MainAxisAlignment.center',
-      'widget': buildRowExample(MainAxisAlignment.center),
+      'title': 'MainAxisAlignment.center (ROW)',
+      'builder': (context) => Align(
+        alignment: Alignment.center,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: boxes,
+        ),
+      ),
     },
     {
-      'title': 'MainAxisAlignment.spaceAround',
-      'widget': buildRowExample(MainAxisAlignment.spaceAround),
+      'title': 'MainAxisAlignment.spaceAround (ROW)',
+      'builder': (context) => Align(
+        alignment: Alignment.center,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: boxes,
+        ),
+      ),
     },
     {
-      'title': 'MainAxisAlignment.spaceBetween',
-      'widget': buildRowExample(MainAxisAlignment.spaceBetween),
+      'title': 'MainAxisAlignment.spaceBetween (ROW)',
+      'builder': (context) => Align(
+        alignment: Alignment.center,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: boxes,
+        ),
+      ),
     },
     {
-      'title': 'MainAxisAlignment.spaceEvenly',
-      'widget': buildRowExample(MainAxisAlignment.spaceEvenly),
+      'title': 'MainAxisAlignment.spaceEvenly (ROW)',
+      'builder': (context) => Align(
+        alignment: Alignment.center,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: boxes,
+        ),
+      ),
     },
     {
-      'title': 'MainAxisAlignment.start',
-      'widget': buildRowExample(MainAxisAlignment.start),
+      'title': 'MainAxisAlignment.start (ROW)',
+      'builder': (context) => Align(
+        alignment: Alignment.center,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: boxes,
+        ),
+      ),
     },
     {
-      'title': 'MainAxisAlignment.end',
-      'widget': buildRowExample(MainAxisAlignment.end),
+      'title': 'MainAxisAlignment.end (ROW)',
+      'builder': (context) => Align(
+        alignment: Alignment.center,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.end,
+          children: boxes,
+        ),
+      ),
     },
     {
-      'title': 'CrossAxisAlignment.start',
-      'widget': buildColumnExample(CrossAxisAlignment.start),
+      'title': 'CrossAxisAlignment.start (ROW)',
+      'builder': (context) => Align(
+        alignment: Alignment.center,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: boxes,
+        ),
+      ),
     },
     {
-      'title': 'CrossAxisAlignment.end',
-      'widget': buildColumnExample(CrossAxisAlignment.end),
+      'title': 'CrossAxisAlignment.end (ROW)',
+      'builder': (context) => Align(
+        alignment: Alignment.center,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: boxes,
+        ),
+      ),
     },
     {
-      'title': 'CrossAxisAlignment.center',
-      'widget': buildColumnExample(CrossAxisAlignment.center),
+      'title': 'CrossAxisAlignment.center (ROW)',
+      'builder': (context) => Align(
+        alignment: Alignment.center,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: boxes,
+        ),
+      ),
     },
     {
-      'title': 'CrossAxisAlignment.stretch',
-      'widget': buildColumnExample(CrossAxisAlignment.stretch),
+      'title': 'CrossAxisAlignment.stretch (ROW)',
+      'builder': (context) => Align(
+        alignment: Alignment.center,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: boxes,
+        ),
+      ),
+    },
+    {
+      'title': 'MainAxisAlignment.center (COLUMN)',
+      'builder': (context) => Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: boxes,
+        ),
+      ),
+    },
+    {
+      'title': 'MainAxisAlignment.spaceAround (COLUMN)',
+      'builder': (context) => Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: boxes,
+        ),
+      ),
+    },
+    {
+      'title': 'MainAxisAlignment.spaceBetween (COLUMN)',
+      'builder': (context) => Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: boxes,
+        ),
+      ),
+    },
+    {
+      'title': 'MainAxisAlignment.spaceEvenly (COLUMN)',
+      'builder': (context) => Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: boxes,
+        ),
+      ),
+    },
+    {
+      'title': 'MainAxisAlignment.start (COLUMN)',
+      'builder': (context) => Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: boxes,
+        ),
+      ),
+    },
+    {
+      'title': 'MainAxisAlignment.end (COLUMN)',
+      'builder': (context) => Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.end,
+          children: boxes,
+        ),
+      ),
+    },
+    {
+      'title': 'CrossAxisAlignment.center (COLUMN)',
+      'builder': (context) => Center(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: boxes,
+        ),
+      ),
+    },
+    {
+      'title': 'CrossAxisAlignment.start (COLUMN)',
+      'builder': (context) => Align(
+        alignment: Alignment.topCenter,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: boxes,
+        ),
+      ),
+    },
+    {
+      'title': 'CrossAxisAlignment.end (COLUMN)',
+      'builder': (context) => Align(
+        alignment: Alignment.topCenter,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: boxes,
+        ),
+      ),
+    },
+    {
+      'title': 'CrossAxisAlignment.stretch (COLUMN)',
+      'builder': (context) => Center(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: boxes,
+        ),
+      ),
     },
   ];
 
+  void next() {
+    setState(() {
+      currentIndex = (currentIndex + 1) % examples.length;
+    });
+  }
+
+  void previous() {
+    setState(() {
+      currentIndex = (currentIndex - 1 + examples.length) % examples.length;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
-    final currentExample = examples[currentIndex];
-
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.green),
-        useMaterial3: true,
+    final example = examples[currentIndex];
+    return Scaffold(
+      appBar: AppBar(
+        title: Text("Canedo - ${example['title']}"),
+        centerTitle: true,
+        backgroundColor: Colors.green.shade700,
       ),
-      home: Scaffold(
-        appBar: AppBar(
-          title: const Text(
-            'CAÑEDO',
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              letterSpacing: 2,
-            ),
-          ),
-          backgroundColor: Colors.green[700],
-          centerTitle: true,
-          foregroundColor: Colors.white,
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: SizedBox.expand(
+          child: example['builder'](context),
         ),
-        body: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
+      ),
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 24), // adds spacing above system nav
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                currentExample['title'],
-                style:
-                    const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(height: 20),
-              Expanded(
-                child: Center(
-                  child: AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 400),
-                    transitionBuilder:
-                        (Widget child, Animation<double> animation) {
-                      return FadeTransition(opacity: animation, child: child);
-                    },
-                    child: currentExample['widget'],
-                  ),
-                ),
-              ),
-              const SizedBox(height: 20),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  ElevatedButton.icon(
-                    onPressed: currentIndex > 0
-                        ? () => setState(() => currentIndex--)
-                        : null,
-                    icon: const Icon(Icons.arrow_back),
-                    label: const Text("Previous"),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.green[700],
-                      foregroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      padding: const EdgeInsets.symmetric(
-                          vertical: 12, horizontal: 24),
-                    ),
-                  ),
-                  ElevatedButton.icon(
-                    onPressed: currentIndex < examples.length - 1
-                        ? () => setState(() => currentIndex++)
-                        : null,
-                    icon: const Icon(Icons.arrow_forward),
-                    label: const Text("Next"),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.green[700],
-                      foregroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      padding: const EdgeInsets.symmetric(
-                          vertical: 12, horizontal: 24),
-                    ),
-                  ),
-                ],
-              ),
+              ElevatedButton(onPressed: previous, child: const Text("Previous")),
+              ElevatedButton(onPressed: next, child: const Text("Next")),
             ],
           ),
         ),
-      ),
-    );
-  }
-
-  // Row Example Builder
-  static Widget buildRowExample(MainAxisAlignment alignment) {
-    return Container(
-      key: ValueKey(alignment),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: Colors.green.shade50,
-        borderRadius: BorderRadius.circular(12),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.15),
-            blurRadius: 6,
-            offset: const Offset(2, 4),
-          ),
-        ],
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          const Text(
-            "Row Example",
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-          ),
-          const SizedBox(height: 12),
-          Container(
-            height: 120,
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Row(
-              mainAxisAlignment: alignment,
-              children: const [
-                _GreenBox(width: 90, height: 90, color: Colors.greenAccent),
-                _GreenBox(width: 80, height: 80, color: Colors.lightGreen),
-                _GreenBox(width: 70, height: 70, color: Colors.green),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  // Column Example Builder
-  static Widget buildColumnExample(CrossAxisAlignment alignment) {
-    return Container(
-      key: ValueKey(alignment),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: Colors.green.shade50,
-        borderRadius: BorderRadius.circular(12),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.15),
-            blurRadius: 6,
-            offset: const Offset(2, 4),
-          ),
-        ],
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          const Text(
-            "Column Example",
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-          ),
-          const SizedBox(height: 12),
-          Container(
-            height: 300,
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Column(
-              crossAxisAlignment: alignment,
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: const [
-                _GreenBox(width: 90, height: 90, color: Colors.greenAccent),
-                _GreenBox(width: 80, height: 80, color: Colors.lightGreen),
-                _GreenBox(width: 70, height: 70, color: Colors.green),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-// Custom Box Widget
-class _GreenBox extends StatelessWidget {
-  final double width;
-  final double height;
-  final Color color;
-
-  const _GreenBox({
-    required this.width,
-    required this.height,
-    required this.color,
-    super.key,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: width,
-      height: height,
-      margin: const EdgeInsets.all(4),
-      decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadius.circular(8),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.2),
-            blurRadius: 4,
-            offset: const Offset(2, 3),
-          ),
-        ],
       ),
     );
   }
